@@ -40,11 +40,12 @@ z-index: -1;
  }
  h1{
 position: absolute;
-    top:5rem;
-  font-size: 10rem;
+     top: clamp(2.5rem, 10vh, 5rem);
+  font-size: clamp(3rem, 12vw, 10rem); 
+    text-align: center;
    letter-spacing:4px;
   color:white ;
- 
+   max-width: 100%;
   text-shadow: 0 0 10px rgba(0,0,0,0.3);
  }
 
@@ -55,14 +56,15 @@ padding: 5rem 0;
 
 }
 .secHeading{
-font-size: 5rem;
-padding:0 10rem;
+  font-size: clamp(2rem, 6vw, 5rem);        /* max = original 5rem */
+  padding: 0 clamp(1.25rem, 8vw, 10rem); 
 }
 
 .text{
-font-size:1.5rem;
-padding: 0 10rem;
-margin: 5rem 0;
+   font-size: clamp(1rem, 2.5vw, 1.5rem);    /* max = original 1.5rem */
+  padding: 0 clamp(1.25rem, 8vw, 10rem);
+  margin: 5rem 0;
+}
 
 }
  
@@ -70,8 +72,9 @@ margin: 5rem 0;
   position: relative;
   width: 100%;
   background-attachment: fixed;
-  height: 500px;
+   height: clamp(260px, 60vw, 500px);        /* max = original 500px */
   background-size: cover;
+  background-position: center;
 }
 
 .bg1{
@@ -87,25 +90,40 @@ background-image: url( wwww.jpg);
 background-image: url(f.jpg);
 
 }
-.disc{
-position: absolute;
-background-color: white;
-padding: 0.3rem 2rem;
-top: 43%;
-left: 42%;
-color: black;
-font-size:2.5rem;
-font-weight: 600;
+ .disc,
+.dis {
+  position: absolute;
+  background-color: white;
+  padding: 0.3rem 2rem;
+  color: black;
+  font-size: clamp(1.1rem, 3.2vw, 2.5rem);  /* max = original 2.5rem */
+  font-weight: 600;
 }
 
-.dis{
-position: absolute;
-background-color: white;
-padding: 0.3rem 2rem;
-top: 45.5%;
-left: 38%;
-color: black;
-font-size:2.5rem;
-font-weight: 600;
+.disc { top: 43%;   left: 42%; }
+.dis  { top: 45.5%; left: 38%; }
 
+/* ---------- Tablets & phones ---------- */
+@media (max-width: 768px) {
+  section { padding: 3rem 0; }
+  .text   { margin: 2.5rem 0; }
+
+  h1 { letter-spacing: 2px; padding: 0 1rem; }
+
+  /* fixed backgrounds don't work on most mobile browsers */
+  .bg { background-attachment: scroll; }
+
+  /* keep labels centered on narrow screens */
+  .disc,
+  .dis {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 0.3rem 1rem;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 { letter-spacing: 1px; }
 }
